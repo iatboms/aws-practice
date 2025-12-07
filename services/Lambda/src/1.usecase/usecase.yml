@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Use Case for lambda service
+
+Parameters:
+  LambdaFunctionName:
+    Type: String
+    Default: usecase_lambda
+  RoleName:
+    Type: String
+    Default: test-for-lambda
+
+Resources:
+  UseCaseRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${AWS::StackName}-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  UseCaseLambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Ref LambdaFunctionName
+      Handler: lambda_function.lambda_handler
+      # Role: !Sub arn:aws:iam::${AWS::AccountId}:role/${RoleName}
+      Role: !GetAtt UseCaseRole.Arn
+      Runtime: python3.11
+      MemorySize: 128
+      Timeout: 10
+      CodeUri: ./usecase_lambda/

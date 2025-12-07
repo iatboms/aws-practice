@@ -1,0 +1,12 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "usecase-lambda-Stack"
+s3_bucket = "wx-cloudformation-resource-bucket"
+s3_prefix = "usecase-lambda-Stack"
+region = "ap-northeast-1"
+capabilities = ["CAPABILITY_IAM","CAPABILITY_NAMED_IAM"]
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-northeast-1"
