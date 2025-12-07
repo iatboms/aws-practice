@@ -1,0 +1,4 @@
+[2025-12-07 14:45:46] {logger.py:18} INFO - This is an info message
+[2025-12-07 14:45:46] {logger.py:19} WARNING - This is a warning message
+[2025-12-07 14:45:46] {logger.py:20} ERROR - This is an error message
+[2025-12-07 14:45:46] {logger.py:21} CRITICAL - This is a critical message
