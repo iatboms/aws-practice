@@ -1,0 +1,13 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:get*",
+                "s3:list*"
+            ],
+            "Resource": "arn:aws:s3:::${wx-backet}/${cognito-identity.amazonaws.com:sub}/*"
+        }
+    ]
+}
