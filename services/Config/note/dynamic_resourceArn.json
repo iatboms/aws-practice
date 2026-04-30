@@ -1,0 +1,34 @@
+{
+    "RemediationConfigurations": [
+        {
+            "ConfigRuleName": "required-tags",
+            "TargetType": "SSM_DOCUMENT",
+            "TargetId": "AWS-SetRequiredTags",
+            "TargetVersion": "1",
+            "Parameters": {
+                "AutomationAssumeRole": {
+                    "StaticValue": {
+                        "Values": [
+                            "arn:aws:iam::787120170515:role/wx-test-config-automation-remediation"
+                        ]
+                    }
+                },
+                "RequiredTags": {
+                    "StaticValue": {
+                        "Values": [
+                            "{\"CostCenter\":\"CostValue\",\"testConfig\":\"testValue\"}"
+                        ]
+                    }
+                },
+                "ResourceARNs": {
+                    "ResourceValue": {
+                        "Value": "RESOURCE_ID"
+                    }
+                }
+            },
+            "Automatic": true,
+            "MaximumAutomaticAttempts": 1,
+            "RetryAttemptSeconds": 60
+        }
+    ]
+}
