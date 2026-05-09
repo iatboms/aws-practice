@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SAM Template for Lambda function accessing S3 locally
+
+Resources:
+  SamLocalAccessS3Lambda:
+    FunctionName: sam-local-access-s3-lambda
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.13
+      Environment:
+        Variables:
+          BUCKET_NAME: wx-backet
+      Policies:
+        - S3ReadPolicy:
+            BucketName: wx-backet
