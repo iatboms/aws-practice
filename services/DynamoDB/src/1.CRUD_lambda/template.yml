@@ -5,9 +5,9 @@ Description: >
 
 Resources:
   TestDynamoDBCRUDLambda:
-    FunctionName: test-dynamodb-crud-lambda
     Type: AWS::Serverless::Function
     Properties:
+      FunctionName: test-dynamodb-crud-lambda
       Handler: lambda_function.lambda_handler
       Runtime: python3.11
       CodeUri: ./src
