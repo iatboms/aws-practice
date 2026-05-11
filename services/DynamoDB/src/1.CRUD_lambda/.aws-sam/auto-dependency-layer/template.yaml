@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: 'DynamoDB CRUD operations using AWS Lambda and DynamoDB.
+
+  '
+Resources:
+  TestDynamoDBCRUDLambda:
+    FunctionName: test-dynamodb-crud-lambda
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.11
+      CodeUri: TestDynamoDBCRUDLambda
+      Role:
+        Fn::Sub: arn:aws:iam::${AWS::AccountId}:role/test-for-lambda
+      Timeout: 30
+      MemorySize: 128
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO
+      Layers:
+      - Fn::GetAtt:
+        - AwsSamAutoDependencyLayerNestedStack
+        - Outputs.TestDynamoDBCRUDLambdae09505abDepLayer
+    Metadata:
+      SamResourceId: TestDynamoDBCRUDLambda
+  AwsSamAutoDependencyLayerNestedStack:
+    DeletionPolicy: Delete
+    Metadata:
+      CreatedBy: AWS SAM CLI sync command
+    Properties:
+      TemplateURL: D:\my_study_repo\aws-practice\services\DynamoDB\src\1.CRUD_lambda\.aws-sam\auto-dependency-layer\adl_nested_template.yaml
+    Type: AWS::CloudFormation::Stack

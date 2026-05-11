@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  DynamoDB CRUD operations using AWS Lambda and DynamoDB.
+
+Resources:
+  TestDynamoDBCRUDLambda:
+    FunctionName: test-dynamodb-crud-lambda
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.11
+      CodeUri: ./src
+      Role: !Sub arn:aws:iam::${AWS::AccountId}:role/test-for-lambda
+      Timeout: 30
+      MemorySize: 128
+      Environment:
+        Variables:
+          LOG_LEVEL: INFO

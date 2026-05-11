@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AWS SAM CLI Nested Stack for Auto Dependency Layer Creation
+Metadata:
+  SamCliInfo: 1.150.1
+  key: AWS SAM CLI sync command
+Outputs:
+  TestDynamoDBCRUDLambdae09505abDepLayer:
+    Value:
+      Ref: TestDynamoDBCRUDLambdae09505abDepLayer
+Resources:
+  TestDynamoDBCRUDLambdae09505abDepLayer:
+    Metadata:
+      CreatedBy: AWS SAM CLI sync command
+    Properties:
+      CompatibleRuntimes:
+      - python3.11
+      ContentUri: D:\my_study_repo\aws-practice\services\DynamoDB\src\1.CRUD_lambda\.aws-sam\auto-dependency-layer\TestDynamoDBCRUDLambdae09505abDepLayer
+      Description: Auto created layer for dependencies of function TestDynamoDBCRUDLambda
+      LayerName: test-dynamodb-cr72cb183f-TestDynamoDBCRUDLambdae09505ab-DepLayer
+      RetentionPolicy: Delete
+    Type: AWS::Serverless::LayerVersion
+Transform: AWS::Serverless-2016-10-31
