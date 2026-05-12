@@ -1,18 +1,20 @@
 # 1. 试用
 
 ---
+
 ## 1.1 install
 
 ### 没啥好说的，去官网下载对应的安装包就行，然后添加到PATH
 
 ---
+
 ## 1.2 Create a S3 bucet
 
-*代码参考.\aws-practice\Terraform\0.trail\src\main.tf*
+*代码参考.\Terraform\src\terraform_trail_0\main.tf*
 
 ---
 
-### main.tf 
+### main.tf
 
 ```
 terraform {
@@ -34,9 +36,11 @@ resource "aws_s3_bucket" "test_terraform_bucket" {
 ```
 
 ---
+
 ### 初始化命令terraform init
 
 作用
+
 - 下载provider
 - 初始化state
 
@@ -125,7 +129,9 @@ Note: You didn't use the -out option to save this plan, so Terraform can't guara
 ```
 
 ---
+
 ### 应用计划terraform apply
+
 ```
 PS D:\my_study_repo\aws-practice\Terraform\0.trail\src> terraform apply
 
@@ -186,7 +192,9 @@ aws_s3_bucket.test_terraform_bucket: Creation complete after 1s [id=wx-test-terr
 
 Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 ```
+
 ---
+
 ### 摧毁计划terraform destroy
 
 ```
@@ -255,11 +263,10 @@ Destroy complete! Resources: 1 destroyed.
 ```
 
 ---
+
 # 2. Memo
 
 - 整体上其实感觉配置起来和Cloudformation Template差不多感觉
 - 在它创建了S3桶的时候，我确认了并没有任何Stack的产生，
-
 - 我在CloudTrail找到了对应的CreateBucket Event
-
 - 它的"userAgent"是:"[APN/1.0 HashiCorp/1.0 Terraform/1.15.2 (+https://www.terraform.io) terraform-provider-aws/5.100.0..."
