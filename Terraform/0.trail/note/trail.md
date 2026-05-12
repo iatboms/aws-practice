@@ -263,5 +263,3 @@ Destroy complete! Resources: 1 destroyed.
 - 我在CloudTrail找到了对应的CreateBucket Event
 
 - 它的"userAgent"是:"[APN/1.0 HashiCorp/1.0 Terraform/1.15.2 (+https://www.terraform.io) terraform-provider-aws/5.100.0..."
-
-![1778508499045](image/trail/1778508499045.png)
