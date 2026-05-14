@@ -4,6 +4,20 @@
 
 - 这个aws cloudformation是有优化的，我们并不需要明文指定，它会自动给我们加
 
+## 1.2 目前我们见过的terraform resource
+
+### aws里常见的resource都是加了个aws_的前缀
+- aws_iam_role
+- aws_lambda_function
+- aws_cloudwatch_event_rule
+- aws_cloudwatch_event_target
+- aws_s3_bucket
+
+---
+### 但是有些aws底层优化的东西，terraform没法自动定义，也需要作为资源来定义
+- aws_iam_role_policy-attachment
+- aws_lambda_permission
+
 ---
 
 # 2.它的部署速度非常快，而且正常trigger了
