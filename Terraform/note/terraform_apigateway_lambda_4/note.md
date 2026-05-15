@@ -24,7 +24,7 @@ api_gateway_url = "https://hm9pkr72e1.execute-api.ap-northeast-1.amazonaws.com"
 execution_arn = "arn:aws:execute-api:ap-northeast-1:787120170515:hm9pkr72e1"
 invoke_arn = "arn:aws:apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-northeast-1:787120170515:function:terraform_test_lambda_function/invocations"
 lambda_arn = "arn:aws:lambda:ap-northeast-1:787120170515:function:terraform_test_lambda_function"
-PS D:\my_study_repo\aws-practice\Terraform\src\terraform_apigateway_lambda_4> 
+PS D:\my_study_repo\aws-practice\Terraform\src\terraform_apigateway_lambda_4>
 ```
 
 ---
@@ -41,7 +41,7 @@ PS D:\my_study_repo\aws-practice\Terraform\src\terraform_apigateway_lambda_4>
 
 ---
 
-## 1.3 搭建速度很快，执行完后可以通过$/hello 直接访问我们创建的Lambda
+## 1.3 搭建速度很快，执行完后可以通过api_gateway_url/hello 直接访问我们创建的Lambda
 
 ```
 event:
