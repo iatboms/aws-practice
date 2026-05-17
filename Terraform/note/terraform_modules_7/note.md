@@ -9,7 +9,7 @@
 
 ## 目的是把基础设施 给函数化
 
-- 定义资源的时候，不写成固定值，而是引用变量
+- 定义module资源的时候，不写成固定值，而是引用变量
 
 ```
 resource "aws_lambda_function" "lambda_function" {

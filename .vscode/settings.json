@@ -1,29 +1,3 @@
 {
-    "editor.formatOnSave": true,
-
-    "editor.guides.indentation": true,
-    "editor.guides.bracketPairs": true,
-
-    "[python]": {
-        "editor.defaultFormatter": "ms-python.autopep8"
-    },
-
-    "autopep8.args": [
-        "--max-line-length",
-        "120",
-        "--experimental"
-    ],
-
-    "editor.codeActionsOnSave": {
-        "source.organizeImports": "explicit"
-    },
-
-    "python.analysis.typeCheckingMode": "off",
-
-    "files.trimTrailingWhitespace": true,
-    "files.insertFinalNewline": true,
-
-    "editor.rulers": [
-        120
-    ]
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }
