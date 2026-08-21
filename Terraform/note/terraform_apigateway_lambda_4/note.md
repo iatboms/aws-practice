@@ -93,6 +93,35 @@ event:
 }
 ```
 
+## 1.4 for_each
+
+**我们还可以用for_each来一次想创建多个integration和route**
+```
+locals {
+    routes = [
+        {
+            "route_key" = "POST /test"
+            "lambda" = aws_lambda_function.tf_lambda_function
+        }
+    ]
+}
+resource "aws_apigatewayv2_integration" "tf_api_gateway_integration" {
+    for_each = { for route in local.routes : route.route_key => route }
+    api_id = aws_apigatewayv2_api.tf_api_gateway.id
+    integration_type = "AWS_PROXY"
+    integration_uri = each.value.lambda.arn
+    integration_method = "POST"
+    payload_format_version = "2.0"
+}
+
+resource "aws_apigatewayv2_route" "tf_api_gateway_route" {
+    for_each = { for route in local.routes : route.route_key => route }
+    api_id = aws_apigatewayv2_api.tf_api_gateway.id
+    route_key = each.value.route_key
+    target = "integrations/${aws_apigatewayv2_integration.tf_api_gateway_integration[each.key].id}"
+}
+```
+
 ---
 
 # 2. terraform destroy
