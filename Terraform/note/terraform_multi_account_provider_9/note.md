@@ -26,7 +26,7 @@ resource "aws_lambda_function" "terraform_member_a_function" {
 ## 1.2 AssumeRole
 
 ---
-### 我们要在member账户提供一个信任management账户的role
+### 1.2.1 我们要在member账户提供一个信任management账户的role
 
 - Trust Policy
 - 这里信任lambda service是不必要的，我只是懒得在member账户再创建一个role来做lambda的role了才用的同一个账户
@@ -68,6 +68,25 @@ resource "aws_lambda_function" "terraform_member_a_function" {
             "Effect": "Allow",
             "Action": [
                 "iam:PassRole"
+            ],
+            "Resource": [
+                "arn:aws:iam::652197206348:role/sub-wx-terraform-role"
+            ]
+        }
+    ]
+}
+```
+---
+### 1.2.2 如果你的父role或者user没有管理权限什么的，你需要提供sts:AssumeRole的Permission
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Statement1",
+            "Effect": "Allow",
+            "Action": [
+                "sts:AssumeRole"
             ],
             "Resource": [
                 "arn:aws:iam::652197206348:role/sub-wx-terraform-role"
