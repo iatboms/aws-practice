@@ -1,8 +1,11 @@
 # これまで既にAWSによく使用されるリソースを試した
+
 # この節はTerraform リソースのモジュール化を試す
+
 *ソースの参照：Terraform\src\terraform_modules_7*
 
 ---
+
 # 1. Variables
 
 *本质是输入接口定义*
@@ -24,6 +27,7 @@ resource "aws_lambda_function" "lambda_function" {
 ```
 
 ---
+
 ## 传入的方式
 
 - terraform.tfvars
@@ -44,6 +48,7 @@ variable default
 ```
 
 ---
+
 ## Important
 
 - dev.variables.tf和module.variables.tf里的变量定义是可以不同的
@@ -64,6 +69,7 @@ module.main.tf
 ```
 
 ---
+
 # 2. Modules
 
 ## 就是相当于使用了var的函数
@@ -93,6 +99,7 @@ module "lambda2" {
 ```
 
 ---
+
 ## 2.1 统一标准
 
 ```
@@ -108,20 +115,25 @@ module "lambda2" {
 ```
 
 ---
+
 # 3. outputs
 
 ## 把 Terraform 内部资源暴露出去
+
 output "lambda_name" {
     value = aws_lambda_function.lambda_function.function_name
 }
 
 ---
+
 # 3. Env配置
 
 ## 没啥好说的，就是stg/prd/test的分离
 
 ---
+
 ## STG
+
 ```
 module "lambda" {
   function_name = "dev-api"
@@ -129,7 +141,9 @@ module "lambda" {
 ```
 
 ---
+
 ## PRD
+
 ```
 module "lambda" {
   function_name = "prod-api"
@@ -137,6 +151,7 @@ module "lambda" {
 ```
 
 --
+
 # 3. 我们可以用同一个模板创建了多个资源，这就是模块化使用variabes的好处
 
 ```
@@ -193,5 +208,4 @@ output "lambda2_lambda_arn" {
 output "lambda2_name" {
     value = module.lambda2.lambda_name
 }
-
 ```

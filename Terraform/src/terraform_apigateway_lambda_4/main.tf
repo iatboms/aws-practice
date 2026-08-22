@@ -71,7 +71,7 @@ resource "aws_apigatewayv2_route" "terraform_api_gateway_route" {
     route_key = "GET /hello"
     target = "integrations/${aws_apigatewayv2_integration.terraform_api_gateway_integration.id}"
 }
-
+ 
 # API Gateway Stage
 resource "aws_apigatewayv2_stage" "terraform_stg" {
     api_id = aws_apigatewayv2_api.terraform_api_gateway.id
