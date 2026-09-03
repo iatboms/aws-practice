@@ -9,6 +9,9 @@ permissions:
   contents: read
   id-token: write
 
+env:
+  TF_VAR_aws_region: ${{ secrets.AWS_REGION}}
+
 jobs:
   terraform:
     runs-on: ubuntu-latest
@@ -25,14 +28,14 @@ jobs:
       - name: Who am I
         run: aws sts get-caller-identity
       
-      # - name: Setup Terraform
-      #   uses: hashicorp/setup-terraforrm@v3
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraforrm@v3
       
-      # - name: Terraform Init
-      #   run: terraform init
+      - name: Terraform Init
+        run: terraform init
       
-      # - name: Terraform Plan
-      #   run: terraform plan
+      - name: Terraform Plan
+        run: terraform plan
       
-      # - name: Terraform Apply
-      #   run: terraform apply -auto-approve
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
