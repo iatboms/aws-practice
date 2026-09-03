@@ -3,7 +3,7 @@ name: terraform deploy
 on:
   push:
     branches:
-      - master
+      - feat2/GithubActions
 
 permissions:
   contents: read
