@@ -32,10 +32,13 @@ jobs:
         uses: hashicorp/setup-terraform@v3
       
       - name: Terraform Init
+        working-directory: ./GithubActions/0.try/terraform
         run: terraform init
       
       - name: Terraform Plan
+        working-directory: ./GithubActions/0.try/terraform
         run: terraform plan
       
       - name: Terraform Apply
+        working-directory: ./GithubActions/0.try/terraform
         run: terraform apply -auto-approve
