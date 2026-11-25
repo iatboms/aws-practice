@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Father template for Lambda1 and Lambda2
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  Lambda1StackName:
+    Type: String
+    Description: The name of the Lambda1 stack
+    Default: Lambda1Stack
+  Lambda2StackName:
+    Type: String
+    Description: The name of the Lambda2 stack
+    Default: Lambda2Stack
+  RoleName:
+    Type: String
+    Default: arn:aws:iam::787120170515:role/test-for-lambda
+
+Resources:
+  RecoveryPlaceholderBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: recovery-placeholder-bucket-wx
+  
+  lambdaStack1:
+    Type: AWS::CloudFormation::Stack
+    DeletionPolicy: Retain
+    Properties:
+      TemplateURL: 'https://s3.ap-northeast-1.amazonaws.com/aws-sam-cli-managed-default-samclisourcebucket-f2hmid8pro9f/wxtestnestStack/838f9dd9f5cf8e1864fc77e70ddc2127.template'
+      Parameters:
+        Lambda1StackName: !Ref Lambda1StackName
+        RoleName: !Ref RoleName
+
+  lambdaStack2:
+    Type: AWS::CloudFormation::Stack
+    DeletionPolicy: Retain
+    Properties:
+      TemplateURL: 'https://s3.ap-northeast-1.amazonaws.com/aws-sam-cli-managed-default-samclisourcebucket-f2hmid8pro9f/wxtestnestStack/6f38eb1e99431ca4e430e6e321839bf1.template'
+      Parameters:
+        Lambda2StackName: !Ref Lambda2StackName
+        RoleName: !Ref RoleName

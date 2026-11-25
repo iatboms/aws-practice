@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Lambda2
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  Lambda2StackName:
+    Type: String
+    
+  RoleName:
+    Type: String
+    
+Resources:
+  lambda2:
+    Type: AWS::Serverless::Function
+    DeletionPolicy: Retain
+    Properties:
+      FunctionName: wx-test-lambda2
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.11
+      CodeUri: src/
+      MemorySize: 128
+      Timeout: 10
+      Role: !Ref RoleName
+      Environment:
+        Variables:
+          LAMBDA2_STACK_NAME: !Ref Lambda2StackName

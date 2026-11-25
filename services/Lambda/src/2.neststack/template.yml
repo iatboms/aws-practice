@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Father template for Lambda1 and Lambda2
+Transform: AWS::Serverless-2016-10-31
+
+Parameters:
+  Lambda1StackName:
+    Type: String
+    Description: The name of the Lambda1 stack
+    Default: Lambda1Stack
+  Lambda2StackName:
+    Type: String
+    Description: The name of the Lambda2 stack
+    Default: Lambda2Stack
+  RoleName:
+    Type: String
+    Default: arn:aws:iam::787120170515:role/test-for-lambda
+
+Resources:
+  lambdaStack1:
+    Type: AWS::CloudFormation::Stack
+    DeletionPolicy: Retain
+    Properties:
+      TemplateURL: ./lambda1/lambda1.yml
+      Parameters:
+        Lambda1StackName: !Ref Lambda1StackName
+        RoleName: !Ref RoleName  
+  
+  lambdaStack2:
+    Type: AWS::CloudFormation::Stack
+    DeletionPolicy: Retain
+    Properties:
+      TemplateURL: ./lambda2/lambda2.yml
+      Parameters:
+        Lambda2StackName: !Ref Lambda2StackName
+        RoleName: !Ref RoleName

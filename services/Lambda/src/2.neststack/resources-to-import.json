@@ -1,0 +1,16 @@
+[
+  {
+    "ResourceType": "AWS::CloudFormation::Stack",
+    "LogicalResourceId": "lambdaStack1",
+    "ResourceIdentifier": {
+        "StackId": "arn:aws:cloudformation:ap-northeast-1:787120170515:stack/wxtestnestStack-lambdaStack1-1I2BKH66KW9IX/6b0d2aa0-e552-11f1-b079-0effcbdc04b7"
+    }
+},
+{
+    "ResourceType": "AWS::CloudFormation::Stack",
+    "LogicalResourceId": "lambdaStack2",
+    "ResourceIdentifier": {
+        "StackId": "arn:aws:cloudformation:ap-northeast-1:787120170515:stack/wxtestnestStack-lambdaStack2-15MHEL4LDIOHZ/6b167970-e552-11f1-b5b5-0effca8c183f"
+    }
+  }
+]

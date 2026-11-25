@@ -1,44 +1,70 @@
-name: terraform deploy
+# name: terraform deploy
 
-on:
-  push:
-    branches:
-      - feat2/GithubActions
+# on:
+#   push:
+#     branches:
+#       - feat2/GithubActions
+#   workflow_dispatch:
+#     inputs:
+#       action:
+#         description: "action to perform"
+#         required: true
+#         type: choice
+#         options:
+#           - plan
+#           - apply
+#           - destroy
 
-permissions:
-  contents: read
-  id-token: write
+# permissions:
+#   contents: read
+#   id-token: write
 
-env:
-  TF_VAR_aws_region: ${{ secrets.AWS_REGION}}
+# env:
+#   TF_VAR_aws_region: ${{ secrets.AWS_REGION}}
 
-jobs:
-  terraform:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+# jobs:
+#   terraform:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
       
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v5
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
+#       - name: Configure AWS credentials
+#         uses: aws-actions/configure-aws-credentials@v5
+#         with:
+#           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+#           aws-region: ${{ secrets.AWS_REGION }}
       
-      - name: Who am I
-        run: aws sts get-caller-identity
+#       - name: Who am I
+#         run: aws sts get-caller-identity
       
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+#       - name: Setup Terraform
+#         uses: hashicorp/setup-terraform@v3
       
-      - name: Terraform Init
-        working-directory: ./GithubActions/0.try/terraform
-        run: terraform init
+#       - name: Terraform Init
+#         working-directory: ./GithubActions/0.try/terraform
+#         run: terraform init
       
-      - name: Terraform Plan
-        working-directory: ./GithubActions/0.try/terraform
-        run: terraform plan
+#       # - name: Terraform Plan
+#       #   working-directory: ./GithubActions/0.try/terraform
+#       #   run: terraform plan
       
-      - name: Terraform Apply
-        working-directory: ./GithubActions/0.try/terraform
-        run: terraform apply -auto-approve
+#       # - name: Terraform Apply
+#       #   working-directory: ./GithubActions/0.try/terraform
+#       #   run: terraform apply -auto-approve
+
+#       - name: Terraform Plan
+#         working-directory: ./GithubActions/0.try/terraform
+#         if: ${{ github.event.inputs.action == "plan" }}
+#         run: terraform plan
+      
+#       - name: Terraform Apply
+#         working-directory: ./GithubActions/0.try/terraform
+#         if: ${{ github.event.inputs.action == "apply" }}
+#         run: terraform apply -auto-approve
+
+
+#       - name: Terraform Destroy
+#         working-directory: ./GithubActions/0.try/terraform
+#         if: ${{ github.event.inputs.action == "destroy" }}
+#         run: terraform destroy -auto-approve
